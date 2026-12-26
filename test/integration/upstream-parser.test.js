@@ -1,3 +1,5 @@
+const { describe, beforeEach, afterEach, it } = require("node:test");
+const assert = require("node:assert/strict");
 describe("JSON exponent parsing", () => {
   let editor;
 
@@ -14,8 +16,8 @@ describe("JSON exponent parsing", () => {
       editor.setText("[1e10, 1e+10, 1E+10, 1e-10, 1.5e+10, -1.5E+10]");
       await editor.languageMode.ready;
       const root = editor.languageMode.tree.rootNode;
-      expect(root.hasError).toBe(false);
-      expect(root.descendantsOfType("number").length).toBe(6);
+      assert.equal(root.hasError, false);
+      assert.equal(root.descendantsOfType("number").length, 6);
     });
   }
 });
